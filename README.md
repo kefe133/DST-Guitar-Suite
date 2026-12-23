@@ -7,6 +7,24 @@
 DST Guitar Suite is a modular guitar processing application designed for real-time playing, recording and professional tone shaping using Neural Amp Modeler technology and cabinet impulse responses.
 
 Available as a standalone application and three independent VST3 plugins.
+## Screenshots
+
+### DST Guitar Suite – Standalone
+
+![DST Guitar Suite](standalone.png)
+
+### Gate VST3
+
+![Gate VST3](Gate.png)
+
+### NAM Loader VST3
+
+![NAM Loader VST3](NAM%20Loader.png)
+
+### IR Loader VST3
+
+![IR Loader VST3](IR%20Loader.png)
+
 
 ## Main Features
 
