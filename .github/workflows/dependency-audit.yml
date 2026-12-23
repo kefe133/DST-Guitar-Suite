@@ -1,0 +1,49 @@
+
+name: DST Dependency License Audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dependency-audit.yml'
+      - 'LICENSE*'
+      - 'NOTICE*'
+      - 'THIRD_PARTY_LICENSES*'
+      - 'Libraries/**'
+
+permissions:
+  contents: read
+
+jobs:
+  license-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan license files
+        shell: bash
+        run: |
+          echo "DST Guitar Suite - License Audit"
+          echo "================================"
+          echo ""
+          echo "License files found:"
+          find . -type f \( \
+            -iname '*license*' -o \
+            -iname '*licence*' -o \
+            -iname '*copying*' -o \
+            -iname '*notice*' \
+          \) -not -path './.git/*' -print
+
+          echo ""
+          echo "Known dependencies:"
+          for lib in JUCE NAM Eigen; do
+            echo ""
+            echo "Checking: $lib"
+            find . -iname "*$lib*" \
+              -not -path './.git/*' -print | head -20
+          done
+
+          echo ""
+          echo "Audit completed."
